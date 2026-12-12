@@ -3,58 +3,235 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cafe Menu</title>
-    <link href="cafemenu.css" rel="stylesheet"/>
+    <title>Camper Cafe — Interactive Digital Cafe &amp; Menu</title>
+    <link href="cafemenu.css" rel="stylesheet" />
   </head>
   <body>
-    <div class="menu">
-      <main>
-        <h1>CAMPER CAFE</h1>
-        <p class="established">Est. 2020</p>
-        <hr>
-        <section>
-          <h2>Coffee</h2>
-          <img src="https://cdn.freecodecamp.org/curriculum/css-cafe/coffee.jpg" alt="coffee icon"/>
-          <article class="item">
-            <p class="flavor">French Vanilla</p><p class="price">3.00</p>
-          </article>
-          <article class="item">
-            <p class="flavor">Caramel Macchiato</p><p class="price">3.75</p>
-          </article>
-          <article class="item">
-            <p class="flavor">Pumpkin Spice</p><p class="price">3.50</p>
-          </article>
-          <article class="item">
-            <p class="flavor">Hazelnut</p><p class="price">4.00</p>
-          </article>
-          <article class="item">
-            <p class="flavor">Mocha</p><p class="price">4.50</p>
-          </article>
-        </section>
-        <section>
-          <h2>Desserts</h2>
-          <img src="https://cdn.freecodecamp.org/curriculum/css-cafe/pie.jpg" alt="pie icon"/>
-          <article class="item">
-            <p class="dessert">Donut</p><p class="price">1.50</p>
-          </article>
-          <article class="item">
-            <p class="dessert">Cherry Pie</p><p class="price">2.75</p>
-          </article>
-          <article class="item">
-            <p class="dessert">Cheesecake</p><p class="price">3.00</p>
-          </article>
-          <article class="item">
-            <p class="dessert">Cinnamon Roll</p><p class="price">2.50</p>
-          </article>
-        </section>
-      </main>
-      <hr class="bottom-line">
-      <footer>
-        <p>
-          <a href="https://www.freecodecamp.org" target="_blank">Visit our website</a>
-        </p>
-        <p class="address">123 Free Code Camp Drive</p>
-      </footer>
-    </div>
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">&#9749;</span>
+          <span>
+            <strong class="brand-name">CAMPER CAFE</strong>
+            <small class="brand-est">Est. 2020 &bull; Craft Coffee &amp; Bakery</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#featured">Featured</a>
+          <a href="#menu">Menu</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="cart-trigger"
+          aria-label="Open shopping cart"
+        >
+          <span>Cart</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill">Frontend Demo &bull; Interactive Cafe Ordering</span>
+            <h1>Small-Batch Roasts &amp; Freshly Baked Comforts</h1>
+            <p>
+              Welcome to Camper Cafe. Explore our handcrafted coffees, artisanal teas, savory
+              snacks, and house desserts—customized for quick pickup orders.
+            </p>
+            <div class="hero-actions">
+              <a href="#menu" class="btn btn-primary">Explore Full Menu</a>
+              <a href="#featured" class="btn btn-outline">Today's Favorites</a>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-inner">
+              <div class="hero-cup">&#9749;</div>
+              <h3>Roasted Daily</h3>
+              <p>100% Arabica beans, loose-leaf teas &amp; warm pastries.</p>
+              <div class="hero-stats">
+                <div><strong>14+</strong><span>Menu Items</span></div>
+                <div><strong>4</strong><span>Categories</span></div>
+                <div><strong>100%</strong><span>Veg Friendly</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section about-section">
+        <div class="container about-grid">
+          <div>
+            <span class="eyebrow">Our Story</span>
+            <h2>Crafted for Slow Mornings &amp; Focused Afternoons</h2>
+            <p>
+              Founded in 2020, Camper Cafe started as a neighborhood espresso bar dedicated to warm
+              hospitality and honest ingredients. Whether you're grabbing a morning Caramel
+              Macchiato or settling in with a slice of Cheesecake, every item is prepared to order.
+            </p>
+          </div>
+          <div class="about-highlights">
+            <div class="highlight-box">
+              <strong>Ethical Sourcing</strong>
+              <span>Single-origin beans &amp; organic tea leaves</span>
+            </div>
+            <div class="highlight-box">
+              <strong>Fresh Bakery</strong>
+              <span>Croissants, rolls &amp; pies baked every morning</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Menu Items -->
+      <section id="featured" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Chef &amp; Barista Picks</span>
+            <h2>Featured Favorites</h2>
+          </div>
+          <div id="featured-grid" class="featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- Full Digital Menu -->
+      <section id="menu" class="section menu-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Digital Menu</span>
+            <h2>Order Ahead</h2>
+            <p class="section-sub">Search by name or filter by category, then add items to your cart.</p>
+          </div>
+
+          <!-- Search & Category Filters -->
+          <div class="menu-controls">
+            <div class="search-wrap">
+              <label for="menu-search" class="sr-only">Search menu items</label>
+              <input
+                id="menu-search"
+                type="search"
+                placeholder="Search coffee, tea, snacks, desserts..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter menu by category">
+              <button type="button" class="filter-btn active" data-category="All">All</button>
+              <button type="button" class="filter-btn" data-category="Coffee">Coffee</button>
+              <button type="button" class="filter-btn" data-category="Tea">Tea</button>
+              <button type="button" class="filter-btn" data-category="Snacks">Snacks</button>
+              <button type="button" class="filter-btn" data-category="Desserts">Desserts</button>
+            </div>
+          </div>
+
+          <div id="menu-grid" class="menu-grid"></div>
+          <div id="menu-empty" class="empty-state" hidden>
+            <p>No menu items match your search. Try clearing the search or switching categories.</p>
+            <button type="button" id="reset-filters-btn" class="btn btn-outline">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Information -->
+      <section id="contact" class="section contact-section">
+        <div class="container contact-grid">
+          <div class="contact-card">
+            <span class="eyebrow">Visit Us</span>
+            <h2>Location &amp; Hours</h2>
+            <p>123 Roastmaster Lane, Coffee District</p>
+            <p><strong>Mon – Fri:</strong> 7:00 AM – 8:00 PM</p>
+            <p><strong>Sat – Sun:</strong> 8:00 AM – 9:00 PM</p>
+          </div>
+          <div class="contact-card">
+            <span class="eyebrow">Demo Notice</span>
+            <h2>Frontend Ordering Experience</h2>
+            <p>
+              This interactive cafe website is a <strong>frontend demo</strong> built with HTML,
+              CSS, and Vanilla JavaScript. Orders are simulated locally with no real payment or
+              backend submission.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; 2020–2026 Camper Cafe &bull; Interactive Frontend Demo</p>
+      </div>
+    </footer>
+
+    <!-- Cart Backdrop & Slide-Over Drawer -->
+    <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      aria-label="Shopping cart"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <h2>Your Order</h2>
+        <button type="button" id="close-cart-btn" class="close-btn" aria-label="Close cart">&times;</button>
+      </div>
+
+      <div id="cart-body" class="drawer-body">
+        <div id="cart-empty" class="cart-empty">
+          <p>Your cart is empty.</p>
+          <small>Add coffee, tea, snacks, or desserts from the menu to start a demo order.</small>
+        </div>
+
+        <ul id="cart-items" class="cart-items"></ul>
+
+        <!-- Totals & Demo Checkout -->
+        <div id="cart-summary-wrap" class="cart-summary-wrap" hidden>
+          <div class="totals-box">
+            <div class="total-row"><span>Subtotal</span><span id="subtotal-val">$0.00</span></div>
+            <div class="total-row"><span>Estimated Tax (5%)</span><span id="tax-val">$0.00</span></div>
+            <div class="total-row grand"><span>Total</span><span id="total-val">$0.00</span></div>
+          </div>
+
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <h3>Customer Details (Demo)</h3>
+            <div class="field">
+              <label for="cust-name">Full Name *</label>
+              <input id="cust-name" type="text" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="cust-contact">Phone or Email *</label>
+              <input id="cust-contact" type="text" required placeholder="Phone or email for pickup" />
+            </div>
+            <p id="checkout-error" class="checkout-error" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary full-width">Place Demo Order</button>
+          </form>
+        </div>
+
+        <!-- Order Confirmation Screen -->
+        <div id="order-confirmation" class="order-confirmation" hidden aria-live="polite">
+          <div class="confirm-badge">Demo Order Confirmed</div>
+          <h3 id="confirm-title">Thank you!</h3>
+          <p class="confirm-note">
+            This is a <strong>demo ordering experience</strong>—no real payment was processed.
+          </p>
+          <div id="confirm-details" class="confirm-details"></div>
+          <button type="button" id="new-order-btn" class="btn btn-primary full-width">
+            Start New Demo Order
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <script src="app.js"></script>
   </body>
 </html>
